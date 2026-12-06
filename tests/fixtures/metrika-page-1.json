@@ -1,0 +1,61 @@
+{
+ "sampled": false,
+ "contains_sensitive_data": false,
+ "sample_share": 1.0,
+ "total_rows": 7,
+ "totals": [
+  636771.0
+ ],
+ "min": [
+  57792.0
+ ],
+ "max": [
+  312120.0
+ ],
+ "data": [
+  {
+   "dimensions": [
+    {
+     "name": "/infographics/byl-li-genocid-statistika-gibeli-zhitelej-donbassa-v-2014-2021-godah/",
+     "favicon": "sysblok.ru"
+    }
+   ],
+   "metrics": [
+    312120.0
+   ]
+  },
+  {
+   "dimensions": [
+    {
+     "name": "/",
+     "favicon": "sysblok.ru"
+    }
+   ],
+   "metrics": [
+    276585.0
+   ]
+  },
+  {
+   "dimensions": [
+    {
+     "name": "/society/byl-li-genocid-statistika-gibeli-zhitelej-donbassa-v-2014-2021-godah/",
+     "favicon": "sysblok.ru"
+    }
+   ],
+   "metrics": [
+    44470.0
+   ]
+  },
+  {
+   "dimensions": [
+    {
+     "name": "/infographics/byl-li-genocid-statistika-gibeli-zhitelej-donbassa-v-2014-2021-godah",
+     "favicon": "sysblok.ru"
+    }
+   ],
+   "metrics": [
+    120.0
+   ]
+  }
+ ]
+}

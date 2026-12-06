@@ -1,0 +1,50 @@
+{
+ "sampled": false,
+ "contains_sensitive_data": false,
+ "sample_share": 1.0,
+ "total_rows": 7,
+ "totals": [
+  636771.0
+ ],
+ "min": [
+  57792.0
+ ],
+ "max": [
+  312120.0
+ ],
+ "data": [
+  {
+   "dimensions": [
+    {
+     "name": "/category/infographics/",
+     "favicon": "sysblok.ru"
+    }
+   ],
+   "metrics": [
+    3461.0
+   ]
+  },
+  {
+   "dimensions": [
+    {
+     "name": "/About/",
+     "favicon": "sysblok.ru"
+    }
+   ],
+   "metrics": [
+    10.0
+   ]
+  },
+  {
+   "dimensions": [
+    {
+     "name": "/old-about/",
+     "favicon": "sysblok.ru"
+    }
+   ],
+   "metrics": [
+    5.0
+   ]
+  }
+ ]
+}
