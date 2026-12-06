@@ -3,7 +3,7 @@
  * Plugin Name:       Views for Metrika
  * Plugin URI:        https://github.com/sysblok/views-for-metrika
  * Description:       Yandex Metrika pageviews in wp-admin: a sortable views column for every entry and a dashboard of top pages and search phrases.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Sysblok
@@ -18,7 +18,7 @@ namespace ViewsForMetrika;
 
 defined('ABSPATH') || exit;
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 const FILE    = __FILE__;
 const SLUG    = 'views-for-metrika';
 

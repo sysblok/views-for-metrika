@@ -4,7 +4,7 @@ Tags: yandex metrika, metrica, views, analytics, popular posts
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,8 +14,8 @@ Yandex Metrika pageviews in wp-admin: a sortable views column for every entry an
 
 Views for Metrika brings the pageviews your Yandex Metrika counter already records into WordPress admin. It adds no tracking code and counts nothing itself.
 
-* **A «Views» column** in the lists of posts, pages and any other public post type: pageviews of the entry's address since a start date (by default, since the counter was created). The column is sortable, and a link under the number opens the entry's report in Metrika.
-* **Dashboard → Metrika views:** the most viewed pages (every path Metrika saw, with the entry's title where it maps to one) and the search phrases search engines passed on, for all time, the last 30 days and the last 7 days.
+* **A «Views» column** in the lists of posts, pages and any other public post type: pageviews of the entry's address since a start date (by default, since the counter was created). The column is sortable, and a link under the number opens the entry's Metrika report for the last month.
+* **Metrika views** (its own admin menu): the most viewed pages (every path Metrika saw, with the entry's title where it maps to one) and the search phrases search engines passed on, for the last 7 days (the default), the last 30 days and all time.
 
 How it counts:
 
@@ -54,7 +54,7 @@ Yandex terms and policies:
 
 1. Install and activate the plugin.
 2. At https://oauth.yandex.ru/client/new create an app for API access with the permission «Yandex.Metrica: read» (`metrika:read`) and the Redirect URI `https://oauth.yandex.ru/verification_code`.
-3. In Settings → Views for Metrika, enter the app's ClientID and save.
+3. In Metrika views → Settings, enter the app's ClientID and save.
 4. Click «Get a code», allow access in the Yandex tab, copy the code, paste it and click «Connect».
 5. Choose the counter and save. The first sync runs within the hour, or click «Refresh now».
 
@@ -81,6 +81,12 @@ The connection belongs to the address it was made on. A copy at another address 
 Deleting the plugin removes its settings, the token, the cached reports, the scheduled sync and the stored views.
 
 == Changelog ==
+
+= 0.1.1 =
+* The plugin has its own admin menu: the dashboard is the main page, settings are a submenu.
+* The dashboard opens on the last 7 days.
+* The token field has its own form, so a password the browser autofills there is never sent with the code.
+* The «Metrika» link under a number opens Metrika's report for that address over the last month (Metrika's UI ignored the old link's period and path filter).
 
 = 0.1.0 =
 * First release: the views column, the dashboard, the connection with PKCE, the hourly sync.

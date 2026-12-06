@@ -5,7 +5,7 @@ namespace ViewsForMetrika;
 defined('ABSPATH') || exit;
 
 /**
- * Settings → Views for Metrika: the connection, the counter and what is counted,
+ * Metrika views → Settings: the connection, the counter and what is counted,
  * the sync status with «Refresh now», and the admin notices.
  */
 final class Admin {
@@ -20,7 +20,7 @@ final class Admin {
 
     public static function register(): void {
         add_action('admin_init', array(Settings::class, 'register'));
-        add_action('admin_menu', array(self::class, 'menu'));
+        add_action('admin_menu', array(self::class, 'menu'), 11); // after the dashboard's top-level menu
         add_action('admin_notices', array(self::class, 'notices'));
         add_filter('plugin_action_links_' . plugin_basename(FILE), array(self::class, 'action_links'));
         foreach (array(self::ACTION_AUTHORIZE, self::ACTION_CONNECT, self::ACTION_DISCONNECT, self::ACTION_SYNC) as $action) {
@@ -29,13 +29,15 @@ final class Admin {
     }
 
     public static function url(array $args = array()): string {
-        return add_query_arg(array('page' => self::PAGE) + $args, admin_url('options-general.php'));
+        return add_query_arg(array('page' => self::PAGE) + $args, admin_url('admin.php'));
     }
 
+    /** Under the plugin's own menu (Dashboard::menu) */
     public static function menu(): void {
-        add_options_page(
+        add_submenu_page(
+            Dashboard::PAGE,
             __('Views for Metrika', 'views-for-metrika'),
-            __('Views for Metrika', 'views-for-metrika'),
+            __('Settings', 'views-for-metrika'),
             self::CAPABILITY,
             self::PAGE,
             array(self::class, 'render')
@@ -101,13 +103,17 @@ final class Admin {
         exit;
     }
 
-    /** The code from Yandex's page, or a ready token */
+    /**
+     * The code from Yandex's page, or a ready token. The two come from separate
+     * forms; if both arrive anyway, the code wins: a browser may autofill a saved
+     * password into a password field, and that must never be sent as a token.
+     */
     public static function handle_connect(): void {
         self::guard(self::ACTION_CONNECT);
         $code  = sanitize_text_field(wp_unslash($_POST['code'] ?? ''));
         $token = sanitize_text_field(wp_unslash($_POST['token'] ?? ''));
 
-        if ('' !== $token) {
+        if ('' === $code && '' !== $token) {
             $check = Api::counters($token);
             if (isset($check['error'])) self::back('error', $check['error']);
             Auth::save($token, 0, 'token');
@@ -194,7 +200,7 @@ final class Admin {
         if (!current_user_can(self::CAPABILITY)) return;
         // Where it matters, not on every admin screen; the settings page shows it itself
         $screen = get_current_screen();
-        if (!$screen || !(in_array($screen->base, array('dashboard', 'plugins', 'edit'), true) || 'dashboard_page_' . Dashboard::PAGE === $screen->id)) {
+        if (!$screen || !(in_array($screen->base, array('dashboard', 'plugins', 'edit'), true) || ('' !== Dashboard::$hook && Dashboard::$hook === $screen->id))) {
             return;
         }
         $problem = self::problem();
@@ -302,11 +308,18 @@ final class Admin {
             echo '<label for="vfm-code" class="screen-reader-text">' . esc_html__('Code from Yandex', 'views-for-metrika') . '</label>';
             echo '<input id="vfm-code" type="text" name="code" class="regular-text code" autocomplete="off" placeholder="' . esc_attr__('Code from Yandex', 'views-for-metrika') . '"> ';
             submit_button(__('Connect', 'views-for-metrika'), 'primary', 'submit', false);
-            echo '<details style="margin-top:8px"><summary>' . esc_html__('Or paste a token', 'views-for-metrika') . '</summary><p>';
+            echo '</form>';
+
+            // Its own form: a password field a browser autofills is never posted with the code
+            echo '<details style="margin-top:8px"><summary>' . esc_html__('Or paste a token', 'views-for-metrika') . '</summary>';
+            echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><p>';
+            wp_nonce_field(self::ACTION_CONNECT);
+            echo '<input type="hidden" name="action" value="' . esc_attr(self::ACTION_CONNECT) . '">';
             echo '<label for="vfm-token" class="screen-reader-text">' . esc_html__('OAuth token', 'views-for-metrika') . '</label>';
-            echo '<input id="vfm-token" type="password" name="token" value="" class="regular-text code" autocomplete="off" placeholder="' . esc_attr__('OAuth token with metrika:read', 'views-for-metrika') . '">';
-            echo '</p><p class="description">' . esc_html__('A token you got yourself; the plugin can\'t tell when it expires.', 'views-for-metrika') . '</p></details>';
-            echo '</form></td></tr>';
+            echo '<input id="vfm-token" type="password" name="token" value="" class="regular-text code" autocomplete="new-password" placeholder="' . esc_attr__('OAuth token with metrika:read', 'views-for-metrika') . '"> ';
+            submit_button(__('Connect', 'views-for-metrika'), 'secondary', 'submit', false);
+            echo '</p><p class="description">' . esc_html__('A token you got yourself; the plugin can\'t tell when it expires.', 'views-for-metrika') . '</p></form></details>';
+            echo '</td></tr>';
         }
 
         if ('none' !== $state) {

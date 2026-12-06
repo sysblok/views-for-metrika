@@ -42,12 +42,14 @@ namespace {
     function add_filter($hook) { if ('option_home' === $hook) $GLOBALS['home_filter'] = true; return true; }
     function home_url() { return $GLOBALS['wp_home_constant'] ?: get_option('home'); }
     function wp_salt($scheme) { return $GLOBALS['salt'] . $scheme; }
+    function wp_parse_url($url, $part = -1) { return parse_url($url, $part); }
+    function wp_date($format) { return '2026-12-06'; }
     $GLOBALS['salt'] = 'salt-a';
     function wp_remote_retrieve_response_code($r) { return $r[0]; }
     function wp_remote_retrieve_body($r) { return $r[1]; }
 
     $root = dirname(__DIR__);
-    foreach (array('settings', 'crypto', 'api', 'auth', 'mapper', 'sync') as $name) {
+    foreach (array('settings', 'crypto', 'api', 'auth', 'mapper', 'sync', 'column') as $name) {
         require "$root/includes/class-$name.php";
     }
 
@@ -185,6 +187,14 @@ namespace ViewsForMetrika {
     check('an expired token is reported as expired', 'expired' === Auth::state());
     delete_option(Auth::OPTION);
     check('nothing stored: none', 'none' === Auth::state() && null === Auth::token());
+
+    // --- The «Metrika» link: the format Metrika's UI accepts ---------------------
+    $GLOBALS['options']['home'] = 'https://example.org';
+    $GLOBALS['options'][Settings::OPTION] = array('counter' => 123, 'counter_created' => '2019-02-01');
+    parse_str(parse_url(Column::report_url('/news/a/'), PHP_URL_QUERY), $q);
+    check('the Metrika link filters by the full URL over the last month',
+        "(ym:pv:URL=='https://example.org/news/a/')" === $q['filter'] && 'month' === $q['period'] && !isset($q['date1']) && '123' === $q['id'], json_encode($q));
+    unset($GLOBALS['options'][Settings::OPTION]);
 
     // --- Settings -------------------------------------------------------------
     check('host: scheme, port and path are dropped', 'sysblok.ru' === Settings::sanitize_host(' https://SysBlok.ru:443/x?y '));
