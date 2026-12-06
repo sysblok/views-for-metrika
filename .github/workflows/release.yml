@@ -1,0 +1,28 @@
+name: release
+# A tag vX.Y.Z → a GitHub Release with the installable zip. The tag must match
+# the plugin header's Version.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          extensions: mbstring, sodium
+      - run: php tests/run.php
+      - name: Check the version
+        run: |
+          version=$(sed -n 's/^ \* Version: *//p' views-for-metrika.php)
+          stable=$(sed -n 's/^Stable tag: *//p' readme.txt)
+          test "v$version" = "$GITHUB_REF_NAME" && test "$version" = "$stable" \
+            || { echo "::error::tag $GITHUB_REF_NAME, header $version, readme $stable"; exit 1; }
+      - run: make zip
+      - run: gh release create "$GITHUB_REF_NAME" views-for-metrika.zip --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
