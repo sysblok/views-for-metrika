@@ -5,7 +5,7 @@ namespace ViewsForMetrika;
 defined('ABSPATH') || exit;
 
 /**
- * Dashboard → Metrika views: the most viewed pages (every path Metrika saw) and
+ * Metrika views (the plugin's own menu): the most viewed pages (every path Metrika saw) and
  * search-engine phrases, for all time, 30 days and 7 days. Live from Metrika, each
  * report cached for an hour.
  */
@@ -18,19 +18,30 @@ final class Dashboard {
     const TRANSIENT  = 'views_for_metrika_report_';
     const REFRESH    = 'views_for_metrika_refresh_report';
 
+    /** The page's hook suffix (its screen ID) */
+    public static string $hook = '';
+
     public static function register(): void {
         add_action('admin_menu', array(self::class, 'menu'));
         add_action('admin_post_' . self::REFRESH, array(self::class, 'refresh'));
     }
 
+    /** Its own top-level menu: the dashboard is the main page, settings a submenu (Admin) */
     public static function menu(): void {
-        add_dashboard_page(
+        self::$hook = (string) add_menu_page(
             __('Metrika views', 'views-for-metrika'),
             __('Metrika views', 'views-for-metrika'),
             self::capability(),
             self::PAGE,
-            array(self::class, 'render')
+            array(self::class, 'render'),
+            'dashicons-chart-bar',
+            3 // under Dashboard
         );
+        add_submenu_page(self::PAGE, __('Metrika views', 'views-for-metrika'), __('Overview', 'views-for-metrika'), self::capability(), self::PAGE, array(self::class, 'render'));
+    }
+
+    public static function url(array $args = array()): string {
+        return add_query_arg(array('page' => self::PAGE) + $args, admin_url('admin.php'));
     }
 
     /**
@@ -44,15 +55,15 @@ final class Dashboard {
     /** period => [label, date1] */
     public static function periods(): array {
         return array(
-            'all'   => array(__('All time', 'views-for-metrika'), Settings::start_date()),
-            'month' => array(__('Last 30 days', 'views-for-metrika'), '29daysAgo'),
             'week'  => array(__('Last 7 days', 'views-for-metrika'), '6daysAgo'),
+            'month' => array(__('Last 30 days', 'views-for-metrika'), '29daysAgo'),
+            'all'   => array(__('All time', 'views-for-metrika'), Settings::start_date()),
         );
     }
 
     private static function period(): string {
-        $period = sanitize_key($_GET['period'] ?? 'all'); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a view switch
-        return isset(self::periods()[$period]) ? $period : 'all';
+        $period = sanitize_key($_GET['period'] ?? 'week'); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a view switch
+        return isset(self::periods()[$period]) ? $period : 'week';
     }
 
     public static function pages_params(string $period): array {
@@ -130,13 +141,13 @@ final class Dashboard {
         $period = self::period();
         delete_transient(self::cache_key('pages', self::pages_params($period)));
         delete_transient(self::cache_key('phrases', self::phrases_params($period)));
-        wp_safe_redirect(add_query_arg(array('page' => self::PAGE, 'period' => $period), admin_url('index.php')));
+        wp_safe_redirect(self::url(array('period' => $period)));
         exit;
     }
 
     public static function render(): void {
         $period = self::period();
-        $base = add_query_arg('page', self::PAGE, admin_url('index.php'));
+        $base = self::url();
         echo '<div class="wrap"><h1>' . esc_html__('Metrika views', 'views-for-metrika') . '</h1>';
 
         if ('connected' !== Auth::state() || !Settings::counter()) {

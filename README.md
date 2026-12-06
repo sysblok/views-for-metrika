@@ -3,7 +3,7 @@
 A WordPress plugin that brings [Yandex Metrika](https://metrika.yandex.ru/) pageviews into wp-admin:
 
 - a sortable **Views** column for posts, pages and other public post types, with a link to the entry's Metrika report;
-- **Dashboard → Metrika views**: the most viewed pages and search-engine phrases for all time, the last 30 days and the last 7 days.
+- **Metrika views** (its own admin menu, settings as a submenu): the most viewed pages and search-engine phrases for the last 7 days (the default), the last 30 days and all time.
 
 User documentation, including the Yandex services the plugin talks to, is in [`readme.txt`](readme.txt) (WordPress.org format). Requires WordPress 6.5+ and PHP 8.1+. English, with a Russian translation.
 
