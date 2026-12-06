@@ -13,7 +13,7 @@ lint:
 
 # Strings → languages/views-for-metrika.pot; after updating a .po, `make mo`
 i18n:
-	$(WP) i18n make-pot . languages/views-for-metrika.pot --slug=views-for-metrika --domain=views-for-metrika --exclude=tests,build
+	$(WP) i18n make-pot . languages/views-for-metrika.pot --slug=views-for-metrika --domain=views-for-metrika --exclude=tests,build --headers='{"Report-Msgid-Bugs-To":"https://github.com/sysblok/views-for-metrika/issues"}'
 
 mo:
 	$(WP) i18n make-mo languages

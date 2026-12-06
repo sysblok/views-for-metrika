@@ -50,7 +50,7 @@ make mo     # compile the .po files to .mo and .l10n.php after translating
 make zip    # views-for-metrika.zip with the runtime files
 ```
 
-CI (`.github/workflows/test.yml`) runs `php -l` and the tests on PHP 8.1 for pull requests and `main`.
+CI (`.github/workflows/test.yml`) runs `php -l` and the tests on PHP 8.1 and 8.3 for pull requests and `main`.
 
 ## Release
 
