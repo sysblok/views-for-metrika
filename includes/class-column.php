@@ -49,14 +49,18 @@ final class Column {
         }
     }
 
-    /** Metrika's «Popular» report for one path since the start date */
+    /**
+     * Metrika's «Popular» report for one address over the last month (the number in
+     * the column is all time; the link is for the recent trend). Metrika's web UI
+     * reads a URLPath filter as a full URL, so the filter is the full URL (checked
+     * in the UI on 06.12.2026).
+     */
     public static function report_url(string $path): string {
+        $scheme = (string) (wp_parse_url(Settings::site_url(), PHP_URL_SCHEME) ?: 'https');
         return 'https://metrika.yandex.ru/stat/popular?' . http_build_query(array(
             'id'     => Settings::counter(),
-            'period' => 'custom',
-            'date1'  => Settings::start_date(),
-            'date2'  => wp_date('Y-m-d'),
-            'filter' => '(ym:pv:URLPath==' . Api::quote($path) . ')',
+            'period' => 'month',
+            'filter' => '(ym:pv:URL==' . Api::quote($scheme . '://' . Settings::host() . $path) . ')',
         ));
     }
 
