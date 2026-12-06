@@ -8,17 +8,16 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T09:42:18+00:00\n"
-"Project-Id-Version: Views for Metrika 0.1.0\n"
+"POT-Creation-Date: 2026-12-06T11:17:00+00:00\n"
+"Project-Id-Version: Views for Metrika 0.1.1\n"
 "Report-Msgid-Bugs-To: https://github.com/sysblok/views-for-metrika/issues\n"
 "X-Domain: views-for-metrika\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: views-for-metrika.php:3
-#: includes/class-admin.php:37
-#: includes/class-admin.php:38
-#: includes/class-admin.php:220
+#: includes/class-admin.php:39
+#: includes/class-admin.php:226
 msgid "Views for Metrika"
 msgstr ""
 
@@ -42,227 +41,229 @@ msgstr ""
 msgid "https://sysblok.ru"
 msgstr ""
 
-#: includes/class-admin.php:46
-#: includes/class-admin.php:206
-#: includes/class-dashboard.php:145
+#: includes/class-admin.php:40
+#: includes/class-admin.php:48
+#: includes/class-admin.php:212
+#: includes/class-dashboard.php:156
 msgid "Settings"
 msgstr ""
 
-#: includes/class-admin.php:79
-#: includes/class-dashboard.php:128
+#: includes/class-admin.php:81
+#: includes/class-dashboard.php:139
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: includes/class-admin.php:95
+#: includes/class-admin.php:97
 msgid "Enter and save the client ID of your Yandex app first."
 msgstr ""
 
-#: includes/class-admin.php:118
+#: includes/class-admin.php:124
 msgid "The sign-in expired. Click «Get a code» again."
 msgstr ""
 
-#: includes/class-admin.php:125
+#: includes/class-admin.php:131
 msgid "Paste the code from Yandex."
 msgstr ""
 
-#: includes/class-admin.php:142
+#: includes/class-admin.php:148
 msgid "Connected to Yandex Metrika."
 msgstr ""
 
-#: includes/class-admin.php:148
+#: includes/class-admin.php:154
 msgid "Disconnected. The stored views stay; revoke the app's access in your Yandex ID settings if you no longer need it."
 msgstr ""
 
-#: includes/class-admin.php:158
+#: includes/class-admin.php:164
 msgid "A sync is already running. Check again in a minute."
 msgstr ""
 
 #. translators: 1: seconds, 2: number of entries
-#: includes/class-admin.php:164
+#: includes/class-admin.php:170
 #, php-format
 msgid "Done in %1$s s: %2$d entries changed."
 msgstr ""
 
 #. translators: 1: the address the plugin was connected on, 2: this site's address
-#: includes/class-admin.php:174
+#: includes/class-admin.php:180
 #, php-format
 msgid "Views for Metrika was connected on %1$s. This copy at %2$s doesn't call Metrika and keeps the copied numbers. Connect it here to use it."
 msgstr ""
 
-#: includes/class-admin.php:184
+#: includes/class-admin.php:190
 msgid "Views for Metrika can't decrypt its token (the wp-config salts changed?). Reconnect."
 msgstr ""
 
-#: includes/class-admin.php:185
+#: includes/class-admin.php:191
 msgid "The Yandex token of Views for Metrika has expired; the views are not updated. Reconnect."
 msgstr ""
 
-#: includes/class-admin.php:188
+#: includes/class-admin.php:194
 msgid "Yandex Metrika rejected the token of Views for Metrika; the views are not updated. Reconnect."
 msgstr ""
 
-#: includes/class-admin.php:234
+#: includes/class-admin.php:240
 msgid "1. Connect to Yandex Metrika"
 msgstr ""
 
-#: includes/class-admin.php:238
+#: includes/class-admin.php:244
 msgid "2. Counter"
 msgstr ""
 
-#: includes/class-admin.php:246
+#: includes/class-admin.php:252
 msgid "3. Status"
 msgstr ""
 
-#: includes/class-admin.php:256
+#: includes/class-admin.php:262
 msgid "Connection"
 msgstr ""
 
 #. translators: 1: date, 2: site address
-#: includes/class-admin.php:259
+#: includes/class-admin.php:265
 #, php-format
 msgid "Connected on %1$s for %2$s."
 msgstr ""
 
-#: includes/class-admin.php:266
+#: includes/class-admin.php:272
 msgid "Expiry unknown (a pasted token)."
 msgstr ""
 
 #. translators: %s: date
-#: includes/class-admin.php:269
+#: includes/class-admin.php:275
 #, php-format
 msgid "The token expires on %s. Reconnecting earlier gives the same token; reconnect after it expires."
 msgstr ""
 
-#: includes/class-admin.php:275
+#: includes/class-admin.php:281
 msgid "Yandex app client ID"
 msgstr ""
 
 #. translators: 1: link to oauth.yandex.ru, 2: the redirect URI
-#: includes/class-admin.php:284
+#: includes/class-admin.php:290
 #, php-format
 msgid "Create an app at %1$s: \"For API access\", permission «Yandex.Metrica: read» (metrika:read), Redirect URI %2$s. Copy its ClientID here and save with the button below. No client secret is needed."
 msgstr ""
 
-#: includes/class-admin.php:291
+#: includes/class-admin.php:297
 msgid "Reconnect"
 msgstr ""
 
-#: includes/class-admin.php:291
-#: includes/class-admin.php:304
+#: includes/class-admin.php:297
+#: includes/class-admin.php:310
+#: includes/class-admin.php:320
 msgid "Connect"
 msgstr ""
 
-#: includes/class-admin.php:295
+#: includes/class-admin.php:301
 msgid "Get a code"
 msgstr ""
 
-#: includes/class-admin.php:296
+#: includes/class-admin.php:302
 msgid "Opens Yandex in a new tab. Sign in with the account that can read the counter, allow access, and copy the code it shows."
 msgstr ""
 
-#: includes/class-admin.php:302
-#: includes/class-admin.php:303
+#: includes/class-admin.php:308
+#: includes/class-admin.php:309
 msgid "Code from Yandex"
 msgstr ""
 
-#: includes/class-admin.php:305
+#: includes/class-admin.php:314
 msgid "Or paste a token"
 msgstr ""
 
-#: includes/class-admin.php:306
+#: includes/class-admin.php:318
 msgid "OAuth token"
 msgstr ""
 
-#: includes/class-admin.php:307
+#: includes/class-admin.php:319
 msgid "OAuth token with metrika:read"
 msgstr ""
 
-#: includes/class-admin.php:308
+#: includes/class-admin.php:321
 msgid "A token you got yourself; the plugin can't tell when it expires."
 msgstr ""
 
-#: includes/class-admin.php:313
-#: includes/class-admin.php:317
+#: includes/class-admin.php:326
+#: includes/class-admin.php:330
 msgid "Disconnect"
 msgstr ""
 
-#: includes/class-admin.php:327
+#: includes/class-admin.php:340
 msgid "Counter"
 msgstr ""
 
-#: includes/class-admin.php:335
+#: includes/class-admin.php:348
 msgid "— choose —"
 msgstr ""
 
-#: includes/class-admin.php:348
+#: includes/class-admin.php:361
 msgid "Connect first."
 msgstr ""
 
-#: includes/class-admin.php:353
+#: includes/class-admin.php:366
 msgid "Host"
 msgstr ""
 
-#: includes/class-admin.php:360
+#: includes/class-admin.php:373
 msgid "Only pageviews on this host are counted (Metrika's URLDomain); empty means this site's host."
 msgstr ""
 
-#: includes/class-admin.php:363
+#: includes/class-admin.php:376
 msgid "Count since"
 msgstr ""
 
 #. translators: %s: date
-#: includes/class-admin.php:372
+#: includes/class-admin.php:385
 #, php-format
 msgid "Empty: since the counter was created (%s)."
 msgstr ""
 
-#: includes/class-admin.php:374
+#: includes/class-admin.php:387
 msgid "Empty: since the counter was created."
 msgstr ""
 
-#: includes/class-admin.php:379
+#: includes/class-admin.php:392
 msgid "Post types"
 msgstr ""
 
-#: includes/class-admin.php:391
+#: includes/class-admin.php:404
 msgid "The «Views» column and the counted entries."
 msgstr ""
 
-#: includes/class-admin.php:399
+#: includes/class-admin.php:412
 msgid "Last sync"
 msgstr ""
 
-#: includes/class-admin.php:399
+#: includes/class-admin.php:412
 msgid "never"
 msgstr ""
 
 #. translators: %s: date and time
-#: includes/class-admin.php:403
+#: includes/class-admin.php:416
 #, php-format
 msgid "Error of the last attempt (%s)"
 msgstr ""
 
-#: includes/class-admin.php:406
+#: includes/class-admin.php:419
 msgid "Entries / with views / changed"
 msgstr ""
 
-#: includes/class-admin.php:407
+#: includes/class-admin.php:420
 msgid "Pageviews / not on entries"
 msgstr ""
 
-#: includes/class-admin.php:413
+#: includes/class-admin.php:426
 msgid "Time / memory"
 msgstr ""
 
-#: includes/class-admin.php:415
+#: includes/class-admin.php:428
 msgid "Next sync"
 msgstr ""
 
-#: includes/class-admin.php:422
+#: includes/class-admin.php:435
 msgid "«Not on entries»: pageviews of paths that are not a counted entry, such as the home page, archives and deleted entries."
 msgstr ""
 
-#: includes/class-admin.php:427
+#: includes/class-admin.php:440
 msgid "Refresh now"
 msgstr ""
 
@@ -303,7 +304,7 @@ msgid "Yandex did not issue a token: %s"
 msgstr ""
 
 #: includes/class-column.php:27
-#: includes/class-dashboard.php:202
+#: includes/class-dashboard.php:213
 msgid "Views"
 msgstr ""
 
@@ -311,81 +312,86 @@ msgstr ""
 msgid "Metrika"
 msgstr ""
 
-#: includes/class-dashboard.php:28
-#: includes/class-dashboard.php:29
-#: includes/class-dashboard.php:140
+#: includes/class-dashboard.php:32
+#: includes/class-dashboard.php:33
+#: includes/class-dashboard.php:40
+#: includes/class-dashboard.php:151
 msgid "Metrika views"
 msgstr ""
 
-#: includes/class-dashboard.php:47
-msgid "All time"
+#: includes/class-dashboard.php:40
+msgid "Overview"
 msgstr ""
 
-#: includes/class-dashboard.php:48
-msgid "Last 30 days"
-msgstr ""
-
-#: includes/class-dashboard.php:49
+#: includes/class-dashboard.php:58
 msgid "Last 7 days"
 msgstr ""
 
-#: includes/class-dashboard.php:98
+#: includes/class-dashboard.php:59
+msgid "Last 30 days"
+msgstr ""
+
+#: includes/class-dashboard.php:60
+msgid "All time"
+msgstr ""
+
+#: includes/class-dashboard.php:109
 msgid "Not connected"
 msgstr ""
 
-#: includes/class-dashboard.php:143
+#: includes/class-dashboard.php:154
 msgid "The plugin is not connected to a Metrika counter on this site."
 msgstr ""
 
 #. translators: 1: date and time, 2: start date
-#: includes/class-dashboard.php:169
+#: includes/class-dashboard.php:180
 #, php-format
 msgid "Data as of %1$s, counted since %2$s for all time."
 msgstr ""
 
-#: includes/class-dashboard.php:171
+#: includes/class-dashboard.php:182
 msgid "Refresh"
 msgstr ""
 
-#: includes/class-dashboard.php:183
+#: includes/class-dashboard.php:194
 msgid "Most viewed pages"
 msgstr ""
 
 #. translators: 1: number of pageviews, 2: number of paths
-#: includes/class-dashboard.php:197
+#: includes/class-dashboard.php:208
 #, php-format
 msgid "%1$s pageviews on %2$s paths."
 msgstr ""
 
-#: includes/class-dashboard.php:201
+#: includes/class-dashboard.php:212
 msgid "Page"
 msgstr ""
 
-#: includes/class-dashboard.php:209
+#: includes/class-dashboard.php:220
 msgid "(no title)"
 msgstr ""
 
-#: includes/class-dashboard.php:230
+#: includes/class-dashboard.php:241
 msgid "Search phrases"
 msgstr ""
 
-#: includes/class-dashboard.php:235
+#: includes/class-dashboard.php:246
 msgid "Phrases search engines passed on, by visits. Most engines hide them, so the list is short."
 msgstr ""
 
-#: includes/class-dashboard.php:237
+#: includes/class-dashboard.php:248
 msgid "Metrika sampled this report."
 msgstr ""
 
-#: includes/class-dashboard.php:241
+#: includes/class-dashboard.php:252
 msgid "No phrases for this period."
 msgstr ""
 
-#: includes/class-dashboard.php:244
+#: includes/class-dashboard.php:255
 msgid "Phrase"
 msgstr ""
 
-#: includes/class-dashboard.php:245
+#: includes/class-dashboard.php:256
 msgid "Visits"
 msgstr ""
 
